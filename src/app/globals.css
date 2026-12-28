@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --color-paper: #f5f7f4;
+  --color-ink: #14251f;
+  --color-muted: #52635b;
+  --color-line: #d8dfd9;
+  --color-brand: #14523f;
+  --color-brand-dark: #0d3a2c;
+  --color-mint: #dcece2;
+  --color-amber-soft: #fbeccb;
+  --color-amber-ink: #6f4a00;
+  --color-sky-soft: #dbe8f5;
+  --color-sky-ink: #1d4871;
+  --color-danger: #a3271b;
+  --color-danger-soft: #fbe6e2;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-brand px-5 py-2.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-white px-5 py-2.5 font-semibold text-ink transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 aria-invalid:border-danger; }
+  .alert { @apply rounded-lg bg-danger-soft px-4 py-3 font-medium text-danger; }
+}
