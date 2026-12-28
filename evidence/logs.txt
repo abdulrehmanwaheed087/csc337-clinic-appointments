@@ -1,0 +1,18 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-008" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-008
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+cache-control: no-store
+content-type: application/json
+Date: Mon, 28 Dec 2026 17:28:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":90,"timestamp":"2026-12-28T17:28:20.268Z","dependencies":{"database":"up"}}
+
+Server log entries for this request:
+{"level":30,"time":"2026-12-28T17:28:20.265Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-008","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-28T17:28:20.267Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-008","method":"GET","path":"/api/health","msg":"request started"}
+{"level":30,"time":"2026-12-28T17:28:20.265Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-008","path":"/api/health","msg":"request forwarded"}
+{"level":30,"time":"2026-12-28T17:28:20.268Z","service":"clinic-slot-booking","correlationId":"exam-FA23-BCS-008","method":"GET","path":"/api/health","status":200,"durationMs":2,"msg":"request completed"}
