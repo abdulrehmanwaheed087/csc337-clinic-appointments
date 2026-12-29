@@ -2,6 +2,8 @@
 
 Clinic appointment booking for students and clinic staff.
 
+Live site: https://csc337-clinic-appointments.vercel.app
+
 AbdulRehman, FA23-BCS-008. CSC337 Advanced Web Technologies, Lab Final Term Exam, Variant 3 (resource: Clinic Slot, booking: Appointment).
 
 ## Stack
