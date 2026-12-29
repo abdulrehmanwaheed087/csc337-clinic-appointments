@@ -9,8 +9,10 @@ test("student1 books an available slot and sees it on the dashboard", async ({ p
   await expect(page.getByRole("heading", { name: "My appointments" })).toBeVisible();
 
   // Ask the API for a slot that is open right now, so every run uses a fresh one.
-  const open = await page.request.get("/api/v1/resources?availability=AVAILABLE&limit=1");
-  const [slot] = (await open.json()).data;
+  const [slot] = await page.evaluate(async () => {
+    const res = await fetch("/api/v1/resources?availability=AVAILABLE&limit=1");
+    return (await res.json()).data;
+  });
   expect(slot, "the database needs at least one open slot").toBeTruthy();
 
   await page.getByRole("link", { name: "Clinic slots" }).click();
